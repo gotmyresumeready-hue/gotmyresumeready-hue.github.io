@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123a6b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Handy Andy">
+
 <title>Handy Andy Stitch — Custom Stickers &amp; Embroidery for Companies</title>
 <style>
 body{font-family:system-ui,Arial,sans-serif;margin:0;color:#1e2a3a;background:#123a6b}
@@ -19,6 +28,25 @@ h2{color:#123a6b}
 a.button{display:inline-block;background:#123a6b;color:#fff;padding:12px 18px;border-radius:8px;text-decoration:none}
 label{display:block;margin:12px 0 4px;font-weight:600}
 input,select,textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:6px}
+
+/* --- Mobile & app polish (added 2026-11-28) --- */
+html{-webkit-text-size-adjust:100%}
+img{max-width:100%}
+a.button{min-height:48px;line-height:1.4;box-sizing:border-box}
+@media (max-width:640px){
+  body{font-size:17px}
+  header{padding:44px 16px 36px}
+  header h1{font-size:32px;line-height:1.15}
+  header p{font-size:17px}
+  main{margin:10px;padding:16px 14px;border-radius:10px}
+  section{margin:26px 0}
+  h2{font-size:22px}
+  .card{padding:14px;margin:10px 0}
+  a.button{display:block;text-align:center;padding:14px 18px}
+  input,select,textarea{font-size:16px;padding:12px}
+  ol{padding-left:22px}
+  li{margin:6px 0}
+}
 </style>
 </head>
 <body>
@@ -54,6 +82,18 @@ input,select,textarea{width:100%;padding:10px;border:1px solid #ccc;border-radiu
 <h2>Start your order</h2>
 <p><strong>Coming soon.</strong> Quote requests open January 1 — check back then to upload your logo and get a proof before production.</p>
 </section>
+<section>
+<h2>Get the app</h2>
+<div class="card"><p>Put Handy Andy Stitch on your home screen — it opens like an app, no app store needed.<br>
+<span class="small">On your phone's browser menu, tap <strong>Add to Home screen</strong> (Android) or <strong>Share → Add to Home Screen</strong> (iPhone).</span></p></div>
+</section>
 </main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
 </body>
 </html>
