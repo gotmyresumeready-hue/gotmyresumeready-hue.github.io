@@ -55,6 +55,24 @@ footer{text-align:center;color:#5a6a7d;font-size:12.5px;margin-top:22px}
   .hero h1{font-size:27px}
   h2{font-size:19px}
 }
+
+/* --- Ask Penny (added 2026-11-28) --- */
+.askbtn{position:fixed;right:14px;bottom:14px;z-index:50;display:flex;align-items:center;gap:8px;background:#123a6b;color:#fff;border:2px solid #e8762d;border-radius:999px;padding:6px 14px 6px 6px;font-weight:700;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer;font-family:inherit}
+.askbtn img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:top;background:#fdf6ec}
+.askpanel{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.35);max-height:82vh;display:none;flex-direction:column;overflow:hidden}
+.askpanel.open{display:flex}
+@media (min-width:641px){.askpanel{left:auto;right:16px;bottom:16px;width:380px;border-radius:18px}}
+.askhead{background:#123a6b;color:#fff;display:flex;align-items:center;gap:10px;padding:11px 14px}
+.askhead img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:top;background:#fdf6ec;border:2px solid #e8762d}
+.askhead .t{font-weight:800;font-size:15.5px;line-height:1.15}
+.askhead .s{font-size:11.5px;opacity:.85}
+.askclose{margin-left:auto;background:rgba(255,255,255,.15);color:#fff;border:none;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer}
+.askmsgs{padding:12px;overflow-y:auto;background:#f6f8fb}
+.msg{max-width:86%;padding:9px 12px;border-radius:14px;margin:6px 0;font-size:14px;line-height:1.4}
+.msg.penny{background:#fff;border:1px solid #dfe7f0;border-bottom-left-radius:4px}
+.msg.me{background:#123a6b;color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.chips{padding:10px 12px;border-top:1px solid #eef2f7;display:flex;flex-wrap:wrap;gap:7px;background:#fff}
+.chipq{background:#eaf1f8;color:#123a6b;border:1px solid #cfdeee;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
 </style>
 </head>
 <body>
@@ -122,6 +140,50 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
+</script>
+
+<button class="askbtn" id="askBtn" aria-label="Ask Penny"><img class="pennyface" alt="Penny">Ask Penny</button>
+<div class="askpanel" id="askPanel" role="dialog" aria-label="Ask Penny">
+  <div class="askhead">
+    <img class="pennyface" alt="Penny">
+    <div><div class="t">Ask Penny</div><div class="s">Product help &amp; troubleshooting</div></div>
+    <button class="askclose" id="askClose" aria-label="Close">✕</button>
+  </div>
+  <div class="askmsgs" id="askMsgs">
+    <div class="msg penny">Hi, I'm <strong>Penny</strong> — the shop dog. I fetch answers about our stickers and embroidery. Tap a question below and I'll dig it up for you.</div>
+  </div>
+  <div class="chips" id="askChips"></div>
+</div>
+<script>
+(function(){
+  var QA = [
+    ["When can I order?", "Soon! Online ordering and quote requests open <strong>January 1</strong>. Until then, everything on this page is a preview of what's coming."],
+    ["How does ordering work?", "Four steps: <strong>1)</strong> Upload your logo. <strong>2)</strong> Pick your product, quantity, and placement. <strong>3)</strong> Approve your proof. <strong>4)</strong> We make your bulk order and ship it. Nothing gets made before you approve the proof."],
+    ["What do you make?", "Three things, all for companies: <strong>custom stickers</strong> (vinyl, die-cut), <strong>embroidered hats</strong> (caps, truckers, beanies), and <strong>embroidered shirts</strong> (polos and work shirts for crews and teams)."],
+    ["How much does it cost?", "Our bulk price list gets posted when ordering opens on <strong>January 1</strong>. Pricing is built for company and bulk orders."],
+    ["How do I send my logo?", "When ordering opens, you'll upload your logo right here on the site when you start your order — then we send you a proof to approve before production."],
+    ["Do you ship orders?", "We do — once your order is made, we ship it to you. Shipping details will be part of checkout when ordering opens January 1."],
+    ["I need a small order", "Handy Andy is set up for company and bulk orders — that's where we're strongest. Full ordering details land January 1."],
+    ["Help with an order", "No orders are running yet — we open January 1. Once we're live, this is exactly where I'll help you track down anything that's off with an order. That's my job."]
+  ];
+  var hero = document.querySelector('.hero img');
+  if (hero) { document.querySelectorAll('.pennyface').forEach(function(im){ im.src = hero.src; }); }
+  var panel = document.getElementById('askPanel');
+  var msgs = document.getElementById('askMsgs');
+  var chips = document.getElementById('askChips');
+  document.getElementById('askBtn').addEventListener('click', function(){ panel.classList.add('open'); });
+  document.getElementById('askClose').addEventListener('click', function(){ panel.classList.remove('open'); });
+  QA.forEach(function(pair){
+    var b = document.createElement('button');
+    b.className = 'chipq'; b.textContent = pair[0];
+    b.addEventListener('click', function(){
+      var q = document.createElement('div'); q.className = 'msg me'; q.textContent = pair[0]; msgs.appendChild(q);
+      var a = document.createElement('div'); a.className = 'msg penny'; a.innerHTML = pair[1]; msgs.appendChild(a);
+      msgs.scrollTop = msgs.scrollHeight;
+    });
+    chips.appendChild(b);
+  });
+})();
 </script>
 </body>
 </html>

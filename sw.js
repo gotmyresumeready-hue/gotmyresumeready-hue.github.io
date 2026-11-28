@@ -1,5 +1,5 @@
 // Handy Andy Stitch service worker — offline shell + installability
-const CACHE = 'handy-andy-v4';
+const CACHE = 'handy-andy-v5';
 const CORE = ['./', './index.html', './manifest.webmanifest',
   './icons/icon.svg'];
 self.addEventListener('install', e => {
